@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en" data-theme="pink-pop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Dashboard — Theme Playground</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #151923;
+      --panel-2: #0e1320;
+      --text: #e8eaf2;
+      --muted: #a8b0c2;
+      --brand: #7aa2ff;
+      --accent: #8b9cff;
+      --success: #34d399;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --ring: 0 0 0 2px rgba(122,162,255,.35);
+      --shadow-1: 0 8px 30px rgba(0,0,0,.35);
+      --radius: 14px;
+      --glass: rgba(255,255,255,0.06);
+      --border: 1px solid rgba(255,255,255,0.09);
+      --grid-gap: 16px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    /* THEME: Pink Pop (Barbie-ish but generic) */
+    html[data-theme="pink-pop"]{
+      --bg:#050308;
+      --panel:#160918;
+      --panel-2:#0b0810;
+      --text:#ffeaf4;
+      --muted:#ffb9d6;
+      --brand:#ff4dbd;
+      --accent:#ff7ad6;
+      --success:#34d399;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --glass: rgba(255, 77, 189, 0.10);
+      --ring: 0 0 0 2px rgba(255,77,189,.35);
+    }
+
+    /* THEME: Holo HUD (Jarvis-like) */
+    html[data-theme="holo-hud"]{
+      --bg:#03070b;
+      --panel:#06101a;
+      --panel-2:#061826;
+      --text:#dcf2ff;
+      --muted:#8dd3ff;
+      --brand:#27e3ff;
+      --accent:#27ffc6;
+      --success:#3eea9b;
+      --warning:#ffd166;
+      --danger:#ff6b6b;
+      --glass: rgba(39,227,255,0.10);
+      --ring: 0 0 0 2px rgba(39,227,255,.35);
+    }
+
+    /* THEME: Minimal Noir */
+    html[data-theme="minimal-noir"]{
+      --bg:#0b0b0c;
+      --panel:#131316;
+      --panel-2:#0f0f12;
+      --text:#e8e8ea;
+      --muted:#b0b0b8;
+      --brand:#9a88ff;
+      --accent:#6ee7b7;
+      --glass: rgba(255,255,255,0.06);
+      --ring: 0 0 0 2px rgba(154,136,255,.35);
+    }
+
+    /* THEME: Solar Dawn */
+    html[data-theme="solar-dawn"]{
+      --bg:#0b0a07;
+      --panel:#1a140c;
+      --panel-2:#16120c;
+      --text:#fff6e6;
+      --muted:#ffd7a1;
+      --brand:#ffb347;
+      --accent:#ffd166;
+      --success:#86efac;
+      --warning:#f59e0b;
+      --danger:#fb7185;
+      --glass: rgba(255,179,71,0.08);
+      --ring: 0 0 0 2px rgba(255,179,71,.35);
+    }
+
+    /* THEME: Forest Mint */
+    html[data-theme="forest-mint"]{
+      --bg:#07110d;
+      --panel:#0e1a14;
+      --panel-2:#0a1510;
+      --text:#eafff8;
+      --muted:#b0ffe3;
+      --brand:#34d399;
+      --accent:#22d3ee;
+      --success:#34d399;
+      --warning:#fde047;
+      --danger:#f87171;
+      --glass: rgba(34,211,238,0.08);
+      --ring: 0 0 0 2px rgba(34,211,238,.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 80% -5%, rgba(255,255,255,0.06), transparent) no-repeat,
+                  radial-gradient(900px 900px at -10% -10%, rgba(255,255,255,0.05), transparent) no-repeat,
+                  var(--bg);
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: 72px 1fr;
+      grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+      gap: var(--grid-gap);
+      padding: var(--grid-gap);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      grid-area: sidebar;
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-1);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: var(--grid-gap);
+      height: calc(100vh - var(--grid-gap) * 2);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, transparent, var(--glass));
+      border-radius: 12px;
+      border: var(--border);
+    }
+    .brand .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      box-shadow: 0 6px 20px rgba(0,0,0,.35), 0 0 0 6px rgba(255,255,255,.02) inset;
+    }
+    .brand .title {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .brand .title strong { letter-spacing: .4px; }
+    .nav {
+      margin-top: 4px;
+      display: grid;
+      gap: 6px;
+    }
+    .nav button {
+      background: transparent;
+      color: var(--text);
+      border: var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .05s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .nav button:hover { background: var(--glass); }
+    .nav button:active { transform: translateY(1px); }
+
+    .theme-switcher {
+      margin-top: auto;
+      border-top: var(--border);
+      padding-top: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .theme-badges {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .theme-badges button {
+      height: 28px;
+      border-radius: 999px;
+      border: var(--border);
+      background: var(--glass);
+      cursor: pointer;
+      font-size: 12px;
+      line-height: 1;
+      color: var(--muted);
+      transition: box-shadow .2s ease, background .2s ease, transform .05s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .theme-badges button:focus-visible { outline: none; box-shadow: var(--ring); }
+    .theme-badges button:hover { background: rgba(255,255,255,.1); }
+    .theme-badges button:active { transform: translateY(1px); }
+
+    /* Header */
+    .header {
+      grid-area: header;
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-1);
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 12px; justify-content: space-between;
+    }
+    .search {
+      display: flex; gap: 10px; align-items: center; flex: 1;
+      background: rgba(255,255,255,.04);
+      border: var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+    .search input {
+      flex: 1; background: transparent; border: 0; color: var(--text); font-size: 14px;
+    }
+    .search input:focus { outline: none; }
+    .actions { display:flex; gap:8px; }
+    .btn {
+      border: var(--border);
+      background: var(--glass);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform .05s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover { background: rgba(255,255,255,.1); }
+    .btn:active { transform: translateY(1px); }
+    .btn.primary { background: linear-gradient(135deg, var(--brand), var(--accent)); border: 0; }
+    .btn.ghost { background: transparent; }
+
+    /* Main */
+    .main {
+      grid-area: main;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      grid-template-rows: auto 1fr;
+      gap: var(--grid-gap);
+      grid-template-areas:
+        "cards cards"
+        "left right";
+      min-height: 0;
+    }
+
+    .cards {
+      grid-area: cards;
+      display: grid;
+      gap: var(--grid-gap);
+      grid-template-columns: repeat(4, minmax(180px,1fr));
+    }
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-1);
+      padding: 16px;
+      min-height: 120px;
+    }
+    .metric {
+      display:flex; align-items: baseline; justify-content: space-between;
+    }
+    .metric .value { font-size: 28px; font-weight:700; letter-spacing:.2px; }
+    .metric .trend { font-size:12px; color:var(--muted); }
+    .spark {
+      margin-top: 14px;
+      height: 44px; width: 100%;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), transparent);
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .spark svg { position:absolute; inset:0; width:100%; height:100%; }
+
+    .panel {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-1);
+      padding: 16px;
+      min-height: 240px;
+    }
+
+    .left { grid-area: left; display:grid; gap: var(--grid-gap); grid-template-rows: 1fr 1fr; }
+    .right { grid-area: right; display:grid; gap: var(--grid-gap); grid-template-rows: 1fr 1fr; }
+
+    .panel h3 { margin: 0 0 10px 0; font-size: 16px; color: var(--muted); font-weight:600; }
+
+    .table {
+      width:100%; border-collapse: collapse; font-size: 13px;
+    }
+    .table th, .table td {
+      text-align:left; padding: 10px 8px; border-bottom: 1px dashed rgba(255,255,255,.08);
+    }
+    .badge { padding:4px 8px; border-radius: 999px; background: var(--glass); border: var(--border); font-size: 12px; }
+    .badge.green { background: rgba(16,185,129,.15); border-color: rgba(16,185,129,.25); }
+    .badge.amber { background: rgba(245,158,11,.15); border-color: rgba(245,158,11,.25); }
+    .badge.red { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.25); }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .main { grid-template-columns: 1fr; grid-template-areas:
+        "cards"
+        "left"
+        "right"; }
+      .left, .right { grid-template-rows: auto; }
+    }
+    @media (max-width: 800px) {
+      .app {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "header"
+          "main";
+      }
+      .sidebar { display:none; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="title">
+          <strong>AI Dashboard</strong>
+          <small style="color:var(--muted)">Theme Playground</small>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button>Overview</button>
+        <button>Datasets</button>
+        <button>Models</button>
+        <button>Prompts</button>
+        <button>Automation</button>
+        <button>Settings</button>
+      </div>
+
+      <div class="theme-switcher">
+        <div style="font-size:12px;color:var(--muted)">Themes</div>
+        <div class="theme-badges">
+          <button data-theme="pink-pop">Pink Pop</button>
+          <button data-theme="holo-hud">Holo HUD</button>
+          <button data-theme="minimal-noir">Minimal Noir</button>
+          <button data-theme="solar-dawn">Solar Dawn</button>
+          <button data-theme="forest-mint">Forest Mint</button>
+        </div>
+      </div>
+    </aside>
+
+    <header class="header">
+      <div class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15.5 15.5L21 21" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="10" cy="10" r="6" stroke="currentColor" stroke-opacity=".5" stroke-width="2"/>
+        </svg>
+        <input placeholder="Search prompts, datasets, automations…" />
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="cmdk">⌘K</button>
+        <button class="btn">New Prompt</button>
+        <button class="btn primary">Run Workflow</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="cards">
+        <div class="card">
+          <div class="metric">
+            <div class="value">1,284</div>
+            <div class="trend">Runs today</div>
+          </div>
+          <div class="spark">
+            <svg viewBox="0 0 100 20" preserveAspectRatio="none">
+              <polyline fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"
+                points="0,15 5,14 10,13 15,12 20,11 25,11 30,10 35,9 40,10 45,8 50,9 55,7 60,8 65,6 70,7 75,5 80,6 85,4 90,5 95,3 100,4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card">
+          <div class="metric">
+            <div class="value">98.6%</div>
+            <div class="trend">Success rate</div>
+          </div>
+          <div class="spark">
+            <svg viewBox="0 0 100 20" preserveAspectRatio="none">
+              <polyline fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"
+                points="0,5 5,6 10,7 15,8 20,9 25,9 30,10 35,10 40,11 45,11 50,12 55,11 60,12 65,12 70,13 75,13 80,14 85,14 90,15 95,15 100,16"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card">
+          <div class="metric">
+            <div class="value">$1.24</div>
+            <div class="trend">Avg. run cost</div>
+          </div>
+          <div class="spark">
+            <svg viewBox="0 0 100 20" preserveAspectRatio="none">
+              <polyline fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"
+                points="0,16 8,14 16,15 24,12 32,13 40,10 48,9 56,8 64,7 72,6 80,7 88,6 96,5 100,6"/>
+            </svg>
+          </div>
+        </div>
+        <div class="card">
+          <div class="metric">
+            <div class="value">42</div>
+            <div class="trend">Active automations</div>
+          </div>
+          <div class="spark">
+            <svg viewBox="0 0 100 20" preserveAspectRatio="none">
+              <polyline fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6"
+                points="0,7 6,8 12,7 18,9 24,8 30,10 36,9 42,11 48,10 54,12 60,11 66,13 72,12 78,14 84,13 90,15 96,14 100,16"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="left">
+        <div class="panel">
+          <h3>Recent Prompt Runs</h3>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Prompt</th>
+                <th>Model</th>
+                <th>Latency</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="runs">
+              <tr><td>Summarize support tickets</td><td>gpt-4.1</td><td>2.3s</td><td><span class="badge green">Success</span></td></tr>
+              <tr><td>Generate blog outline</td><td>gpt-4o</td><td>1.8s</td><td><span class="badge green">Success</span></td></tr>
+              <tr><td>Q&A: policy doc</td><td>gpt-4.1</td><td>3.1s</td><td><span class="badge amber">Queued</span></td></tr>
+              <tr><td>Vector search eval</td><td>o3-mini</td><td>2.0s</td><td><span class="badge red">Failed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h3>Automation Timeline</h3>
+          <div id="timeline" style="display:grid; gap:8px;"></div>
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="panel">
+          <h3>Model Mix</h3>
+          <div id="donut" style="height:180px; position:relative;"></div>
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <span class="badge">gpt-4.1</span>
+            <span class="badge">gpt-4o</span>
+            <span class="badge">o3-mini</span>
+            <span class="badge">embeddings</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>System Health</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="card" style="min-height:auto;">
+              <div class="metric"><div class="value">42ms</div><div class="trend">P95 API</div></div>
+            </div>
+            <div class="card" style="min-height:auto;">
+              <div class="metric"><div class="value">99.98%</div><div class="trend">Uptime</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Theme switching
+    const themeButtons = document.querySelectorAll('.theme-badges button');
+    themeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', t);
+        localStorage.setItem('ai-dash-theme', t);
+      });
+    });
+    const saved = localStorage.getItem('ai-dash-theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+
+    // Command palette (fake)
+    document.getElementById('cmdk').addEventListener('click', () => {
+      alert('Quick actions: /new, /deploy, /invite, /logs');
+    });
+
+    // Build donut with SVG
+    (function donut(){
+      const el = document.getElementById('donut');
+      const r = 70, c = 2 * Math.PI * r;
+      const segs = [
+        { label:'gpt-4.1', v: 42 },
+        { label:'gpt-4o', v: 30 },
+        { label:'o3-mini', v: 18 },
+        { label:'embeddings', v: 10 }
+      ];
+      const total = segs.reduce((a,b)=>a+b.v,0);
+      const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 200 200');
+      svg.setAttribute('width','100%');
+      svg.setAttribute('height','100%');
+
+      let offset = 0;
+      segs.forEach((s,i)=>{
+        const frac = s.v/total;
+        const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        circle.setAttribute('cx','100');
+        circle.setAttribute('cy','100');
+        circle.setAttribute('r', r.toString());
+        circle.setAttribute('fill','none');
+        circle.setAttribute('stroke','currentColor');
+        circle.setAttribute('stroke-opacity', String(.25 + .15*i));
+        circle.setAttribute('stroke-width','16');
+        circle.setAttribute('stroke-dasharray', c.toString());
+        circle.setAttribute('stroke-dashoffset', ((1-offset)*c).toString());
+        circle.style.transform = 'rotate(-90deg)';
+        circle.style.transformOrigin = '100px 100px';
+        circle.style.transition = 'stroke-dashoffset .6s ease';
+        circle.dataset.frac = frac;
+        svg.appendChild(circle);
+        offset += frac;
+      });
+
+      const txt = document.createElementNS('http://www.w3.org/2000/svg','text');
+      txt.setAttribute('x','50%'); txt.setAttribute('y','50%');
+      txt.setAttribute('dominant-baseline','middle');
+      txt.setAttribute('text-anchor','middle');
+      txt.setAttribute('fill','currentColor');
+      txt.setAttribute('opacity','0.8');
+      txt.style.fontSize = '18px';
+      txt.textContent = 'Model Mix';
+      svg.appendChild(txt);
+
+      el.appendChild(svg);
+    })();
+
+    // Build simple timeline
+    (function timeline(){
+      const el = document.getElementById('timeline');
+      const items = [
+        { t:'08:00', label:'Synced embeddings for KB/Policies', state:'ok' },
+        { t:'08:20', label:'Deployed prompt v3.2 → prod', state:'ok' },
+        { t:'09:05', label:'Autoscaling 2 → 4 workers', state:'warn' },
+        { t:'09:22', label:'Rate-limit spike detected', state:'err' },
+        { t:'09:40', label:'Recovery nominal', state:'ok' },
+      ];
+      items.forEach(i=>{
+        const row = document.createElement('div');
+        row.style.display = 'grid';
+        row.style.gridTemplateColumns = '64px 1fr auto';
+        row.style.alignItems = 'center';
+        row.style.gap = '10px';
+        const time = document.createElement('div');
+        time.style.color = 'var(--muted)'; time.style.fontSize = '12px'; time.textContent = i.t;
+        const pill = document.createElement('div');
+        pill.textContent = i.label;
+        pill.className = 'badge ' + (i.state==='ok'?'green':i.state==='warn'?'amber':'red');
+        pill.style.justifySelf = 'start';
+        const dot = document.createElement('div');
+        dot.style.width = '10px'; dot.style.height = '10px'; dot.style.borderRadius = '50%';
+        dot.style.background = i.state==='ok'?'#34d399':i.state==='warn'?'#f59e0b':'#ef4444';
+        row.append(time,pill,dot);
+        el.appendChild(row);
+      });
+    })();
+  </script>
+</body>
+</html>
